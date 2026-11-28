@@ -93,6 +93,9 @@ svg text{font-family:var(--body)}
 .diagram svg{display:block;min-width:820px;width:100%;height:auto}
 .video{position:relative;aspect-ratio:16/9;max-width:880px;border-radius:16px;overflow:hidden;background:var(--ink);margin-bottom:14px}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlink{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none}
+.vlink img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.vlink span{position:relative;background:var(--ink);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px}
 .sub{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:0 0 18px}
 .viz{height:64px;display:flex;align-items:flex-end;margin-bottom:18px}
 .people{display:flex;gap:10px}
@@ -721,7 +724,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 /* 영상이 화면에 절반 이상 보이면 재생, 벗어나면 일시정지 (자동 재생은 음소거 상태) */
 (function(){
   var f=document.getElementById('wafed-video');
-  if(!f||!('IntersectionObserver' in window)) return;
+  if(!f) return;
+  if(!/^https?:$/.test(location.protocol)){
+    /* PC에서 파일을 직접 열면 유튜브가 재생을 막으므로(오류 153) 미리보기 그림과 링크로 대신함 */
+    var a=document.createElement('a');
+    a.href='https://www.youtube.com/watch?v=NKqs0uYLxbA'; a.target='_blank'; a.rel='noopener'; a.className='vlink';
+    a.innerHTML='<img src="https://i.ytimg.com/vi/NKqs0uYLxbA/hqdefault.jpg" alt=""><span>&#9654; YouTube</span>';
+    f.parentNode.replaceChild(a,f); return;
+  }
+  f.src=f.src+'&origin='+encodeURIComponent(location.origin);
+  if(!('IntersectionObserver' in window)) return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var seen=false, ready=false;
   function cmd(fn){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*');}catch(e){}}
