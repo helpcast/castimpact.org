@@ -492,7 +492,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     </div>
     <h3 class="sub">영상으로 보는 WaFED 솔루션</h3>
     <div class="video">
-      <iframe id="wafed-video" src="https://www.youtube-nocookie.com/embed/NKqs0uYLxbA?rel=0&amp;enablejsapi=1&amp;mute=1&amp;playsinline=1" title="CAST WaFED SOLUTION (Water, Food, Energy and Distribution) Short Version" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div id="wafed-video"></div>
     </div>
     <p class="cap">영상: CAST WaFED SOLUTION (영어) · 출처: CAST 유튜브 채널 · <a href="https://www.youtube.com/watch?v=NKqs0uYLxbA">유튜브에서 보기</a></p>
     <h3 class="sub">네 단계로 보면</h3>
@@ -722,26 +722,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 })();
 </script>
 <script>
-/* 영상이 화면에 절반 이상 보이면 재생, 벗어나면 일시정지 (자동 재생은 음소거 상태) */
+/* 영상이 화면에 절반 이상 보이면 재생, 벗어나면 일시정지 (자동 재생은 음소거 상태). 유튜브 공식 IFrame Player API 사용 */
 (function(){
-  var f=document.getElementById('wafed-video');
-  if(!f) return;
+  var ID='NKqs0uYLxbA', box=document.getElementById('wafed-video');
+  if(!box) return;
+  var wrap=box.parentNode;
   if(!/^https?:$/.test(location.protocol)){
     /* PC에서 파일을 직접 열면 유튜브가 재생을 막으므로(오류 153) 미리보기 그림과 링크로 대신함 */
     var a=document.createElement('a');
-    a.href='https://www.youtube.com/watch?v=NKqs0uYLxbA'; a.target='_blank'; a.rel='noopener'; a.className='vlink';
-    a.innerHTML='<img src="https://i.ytimg.com/vi/NKqs0uYLxbA/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/NKqs0uYLxbA/hqdefault.jpg\'"><span>&#9654; YouTube에서 재생</span>';
-    f.parentNode.replaceChild(a,f); return;
+    a.href='https://www.youtube.com/watch?v='+ID; a.target='_blank'; a.rel='noopener'; a.className='vlink';
+    a.innerHTML='<img src="https://i.ytimg.com/vi/'+ID+'/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+ID+'/hqdefault.jpg\'"><span>&#9654; YouTube에서 재생</span>';
+    wrap.replaceChild(a,box); return;
   }
-  f.src=f.src+'&origin='+encodeURIComponent(location.origin);
-  if(!('IntersectionObserver' in window)) return;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var seen=false, ready=false;
-  function cmd(fn){try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*');}catch(e){}}
-  function sync(){if(ready) cmd(seen?'playVideo':'pauseVideo');}
-  f.addEventListener('load',function(){ready=true;setTimeout(sync,600);});
-  new IntersectionObserver(function(es){seen=es[0].isIntersecting&&es[0].intersectionRatio>=0.5;sync();},{threshold:[0,0.5,1]}).observe(f);
-  setTimeout(function(){ready=true;sync();},2500);
+  var auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&('IntersectionObserver' in window);
+  var player=null, ready=false, seen=false;
+  function sync(){
+    if(!ready||!auto) return;
+    try{ if(seen){player.mute();player.playVideo();} else {player.pauseVideo();} }catch(e){}
+  }
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player('wafed-video',{videoId:ID,width:'100%',height:'100%',
+      playerVars:{rel:0,mute:1,playsinline:1,origin:location.origin},
+      events:{onReady:function(){ready=true;sync();}}});
+  };
+  var t=document.createElement('script'); t.src='https://www.youtube.com/iframe_api'; document.head.appendChild(t);
+  if(auto) new IntersectionObserver(function(es){seen=es[0].isIntersecting&&es[0].intersectionRatio>=0.5;sync();},{threshold:[0,0.25,0.5,0.75,1]}).observe(wrap);
 })();
 </script>
 </body>
