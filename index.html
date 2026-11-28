@@ -52,6 +52,10 @@ nav a:hover{color:var(--ink)}
 .btn.solid:hover{background:var(--water);border-color:var(--water)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 nav .btn{padding:8px 18px;color:#fff}
+.lang{font:inherit;font-size:.88rem;font-weight:600;letter-spacing:.04em;background:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--ink);cursor:pointer}
+.lang:hover{border-color:var(--ink)}
+html[lang="en"] body{word-break:normal}
+html[lang="en"] nav{gap:20px}
 @media (max-width:760px){nav a:not(.btn){display:none}.mark small{display:none}}
 
 /* 첫 화면 */
@@ -245,7 +249,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   <div class="wrap bar">
     <a class="mark" href="#top" aria-label="캐스트임팩트 홈">
       <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="#0e2a33" stroke-width="2.4" stroke-dasharray="15 6"/><circle cx="13" cy="13" r="3.4" fill="#f0a31a"/></svg>
-      CAST IMPACT <small>사단법인 캐스트임팩트</small>
+      CAST IMPACT <small data-en="Nonprofit">사단법인 캐스트임팩트</small>
     </a>
     <nav aria-label="주요 메뉴">
       <a href="#promise">하는 일</a>
@@ -253,6 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <a href="#first">1호 센터</a>
       <a href="#model">운영 모델</a>
       <a href="#about">법인 소개</a>
+      <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
       <a class="btn solid" href="#join">함께하기</a>
     </nav>
   </div>
@@ -304,13 +309,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <div class="figs">
       <div class="fig">
         <div class="viz" role="img" aria-label="4명 중 1명"><div class="people"><svg viewBox="0 0 34 56" aria-hidden="true"><circle cx="17" cy="10" r="8" fill="#f0a31a"/><path d="M4 56V32a13 13 0 0 1 26 0v24z" fill="#f0a31a"/></svg><svg viewBox="0 0 34 56" aria-hidden="true"><circle cx="17" cy="10" r="8" fill="#3d5a63"/><path d="M4 56V32a13 13 0 0 1 26 0v24z" fill="#3d5a63"/></svg><svg viewBox="0 0 34 56" aria-hidden="true"><circle cx="17" cy="10" r="8" fill="#3d5a63"/><path d="M4 56V32a13 13 0 0 1 26 0v24z" fill="#3d5a63"/></svg><svg viewBox="0 0 34 56" aria-hidden="true"><circle cx="17" cy="10" r="8" fill="#3d5a63"/><path d="M4 56V32a13 13 0 0 1 26 0v24z" fill="#3d5a63"/></svg></div></div>
-        <b>21<span>억 명</span></b>
+        <b data-en="2.1&lt;span&gt;billion&lt;/span&gt;">21<span>억 명</span></b>
         <p>안전하게 관리되는 식수 없이 살아가는 사람. 세계 인구 4명 중 1명입니다.</p>
         <cite>WHO·UNICEF 공동모니터링프로그램(JMP), 2025년 보고서 · 2024년 기준</cite>
       </div>
       <div class="fig">
         <div class="viz" role="img" aria-label="세계 미전화 인구 중 86%"><div class="meter"><div class="track"><div class="fill" style="width:86%"></div></div><small><span>사하라 이남 86%</span><span>그 외 14%</span></small></div></div>
-        <b>5.63<span>억 명</span></b>
+        <b data-en="563&lt;span&gt;million&lt;/span&gt;">5.63<span>억 명</span></b>
         <p>사하라 이남 아프리카에서 전기 없이 지내는 사람. 세계 미전화 인구의 86%입니다.</p>
         <cite>Tracking SDG7: The Energy Progress Report 2026 · 2024년 기준</cite>
       </div>
@@ -425,13 +430,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <p class="cap">그림: WaFED 센터가 들어선 마을의 모습을 이해하기 쉽게 그린 것입니다. 실제 설비 구성은 지역 여건에 따라 달라집니다.</p>
     <h3 class="sub">한눈에 보는 개요도</h3>
     <div class="diagram">
-    <svg viewBox="0 0 1130 360" role="img" aria-label="개요도: 지역 재생에너지가 센터에 전력을 공급하고, 센터는 살균·정화로 식수를, 세척·저온 보관으로 농산물 판매를 만들며, 수익은 운영비와 유지보수로 돌아간다">
+    <svg viewBox="0 0 1130 360" role="img" aria-label="개요도: 지역 재생에너지와 지역의 물이 센터로 들어오고, 센터는 살균·정화로 식수를, 세척·저온 보관으로 농산물 판매를 만들며, 수익은 운영비와 유지보수로 돌아간다">
       <defs>
         <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0e2a33"/></marker>
         <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2f7d57"/></marker>
       </defs>
       <g fill="none" stroke="#0e2a33" stroke-width="2.5">
-        <path d="M240 160H306" marker-end="url(#ah)"/>
+        <path d="M240 85H272V145H306" marker-end="url(#ah)"/>
+        <path d="M240 235H272V175H306" marker-end="url(#ah)"/>
         <path d="M530 160H565V85H596" marker-end="url(#ah)"/>
         <path d="M565 160V235H596" marker-end="url(#ah)"/>
         <path d="M820 85H876" marker-end="url(#ah)"/>
@@ -442,9 +448,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <rect x="560" y="318" width="330" height="28" rx="14" fill="#2f7d57"/>
       <text x="725" y="337" text-anchor="middle" font-size="14" font-weight="600" fill="#fff">수익은 운영비 · 유지보수로 돌아갑니다</text>
 
-      <rect x="20" y="115" width="220" height="90" rx="14" fill="#fff" stroke="#f0a31a" stroke-width="3"/>
-      <text x="130" y="154" text-anchor="middle" font-size="18" font-weight="600" fill="#0e2a33">지역 재생에너지</text>
-      <text x="130" y="180" text-anchor="middle" font-size="14" fill="#55696f">태양광 · 소수력 등</text>
+      <rect x="20" y="40" width="220" height="90" rx="14" fill="#fff" stroke="#f0a31a" stroke-width="3"/>
+      <text x="130" y="79" text-anchor="middle" font-size="18" font-weight="600" fill="#0e2a33">지역 재생에너지</text>
+      <text x="130" y="105" text-anchor="middle" font-size="14" fill="#55696f">태양광 · 소수력 등</text>
+
+      <rect x="20" y="190" width="220" height="90" rx="14" fill="#fff" stroke="#0a7486" stroke-width="3"/>
+      <text x="130" y="229" text-anchor="middle" font-size="18" font-weight="600" fill="#0e2a33">지역의 물</text>
+      <text x="130" y="255" text-anchor="middle" font-size="14" fill="#55696f">지하수 · 지표수 등</text>
 
       <rect x="310" y="115" width="220" height="90" rx="14" fill="#0e2a33"/>
       <text x="420" y="154" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">WaFED 센터</text>
@@ -467,8 +477,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <text x="990" y="255" text-anchor="middle" font-size="14" fill="#d9eee2">더 오래, 제값에</text>
 
       <g font-size="12" font-weight="600" fill="#55696f" letter-spacing="1.5">
-        <text x="130" y="100" text-anchor="middle">ENERGY</text>
-        <text x="710" y="26" text-anchor="middle">WATER</text>
+        <text x="130" y="26" text-anchor="middle">ENERGY</text>
+        <text x="130" y="176" text-anchor="middle">WATER SOURCE</text>
+        <text x="710" y="26" text-anchor="middle">DRINKING WATER</text>
         <text x="710" y="176" text-anchor="middle">FOOD</text>
       </g>
     </svg>
@@ -476,7 +487,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <h3 class="sub">네 단계로 보면</h3>
     <ol class="steps">
       <li><h3>전기를 만든다</h3><p>지역에 맞는 재생에너지로 센터에 필요한 전력을 직접 생산합니다.</p></li>
-      <li><h3>물을 맑게 한다</h3><p>그 전기로 살균·정화 설비를 돌려 마실 수 있는 물을 공급합니다.</p></li>
+      <li><h3>물을 맑게 한다</h3><p>그 전기로 살균·정화 설비를 돌려 지역의 물을 마실 수 있는 물로 바꿉니다.</p></li>
       <li><h3>농산물을 지킨다</h3><p>세척과 저온 보관으로 수확 후 손실을 줄이고 상품 가치를 높입니다.</p></li>
       <li><h3>수익이 다시 돈다</h3><p>물과 농산물에서 나온 수익이 운영비와 유지보수로 돌아가 센터가 멈추지 않습니다.</p></li>
     </ol>
@@ -672,5 +683,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   </div>
 </footer>
 
+<script>
+(function(){
+  var EN={"지역의 물":"Local water","지하수 · 지표수 등":"Groundwater · surface water, etc.","캐스트임팩트 CAST IMPACT": "CAST IMPACT", "사단법인 캐스트임팩트": "CAST IMPACT", "하는 일": "What we do", "WaFED 센터": "WaFED Center", "1호 센터": "First center", "운영 모델": "Operating model", "법인 소개": "About", "함께하기": "Get involved", "전기가 켜지면 물이 맑아지고,": "When the power comes on, the water runs clean,", "마을에": "and a village gains", "스스로 버는 힘": "the means to earn for itself", "이 생깁니다.": ".", "캐스트임팩트는 아프리카와 개발도상국 마을에 전기, 식수, 지속적인 수익을 한 곳에서 만들어내는 WaFED 센터를 세우는 비영리 법인입니다.": "CAST IMPACT is a nonprofit that builds WaFED Centers in villages across Africa and developing countries. Each center produces electricity, safe drinking water and lasting income in one place.", "함께하는 방법 보기": "See how to get involved", "센터는 이렇게 돌아갑니다": "How a center works", "센터 한 곳에서": "in one center", "전기": "Power", "식수": "Water", "수익": "Income", "왜 지금인가": "Why now", "물과 전기는 아직 모두에게 닿지 않았습니다.": "Water and electricity still do not reach everyone.", "억 명": "billion", "안전하게 관리되는 식수 없이 살아가는 사람. 세계 인구 4명 중 1명입니다.": "People living without safely managed drinking water. That is 1 in 4 people worldwide.", "WHO·UNICEF 공동모니터링프로그램(JMP), 2025년 보고서 · 2024년 기준": "WHO/UNICEF Joint Monitoring Programme (JMP), 2025 report · 2024 data", "사하라 이남 86%": "Sub-Saharan Africa 86%", "그 외 14%": "Elsewhere 14%", "사하라 이남 아프리카에서 전기 없이 지내는 사람. 세계 미전화 인구의 86%입니다.": "People in Sub-Saharan Africa living without electricity. That is 86% of the global access gap.", "Tracking SDG7: The Energy Progress Report 2026 · 2024년 기준": "Tracking SDG7: The Energy Progress Report 2026 · 2024 data", "손실 13.3%": "Lost 13.3%", "생산량 100%": "Production 100%", "수확한 뒤 가게에 닿기 전에 사라지는 식량의 비율. 한 해 13.1억 톤입니다.": "Share of food lost after harvest and before it reaches retail. That is 1.31 billion tonnes a year.", "유엔식량농업기구(FAO) 식량손실지수": "FAO Food Loss Index", "한 번 주고 끝나는 지원이 아니라,": "Not aid that ends once it is handed over.", "마을에 남는 세 가지를 만듭니다.": "We build three things that stay in the village.", "전력망이 닿지 않는 곳에서도 센터가 스스로 전기를 만듭니다. 태양광, 소수력처럼 그 지역에서 얻을 수 있는 재생에너지를 골라 씁니다.": "The center generates its own electricity, even where the grid does not reach. It uses whichever renewable source the area offers, such as solar or small hydro.", "센터에서 만든 전기로 물을 살균하고 정화합니다. 마이크로 플라즈마 살균 기술을 써서 주민이 안심하고 마실 수 있는 물을 가까운 곳에서 공급합니다.": "That electricity sterilizes and purifies water. Using micro plasma sterilization, the center supplies water people can drink with confidence, close to home.", "지속적인 수익": "Lasting income", "수확한 농산물을 깨끗이 씻고 시원하게 보관해 더 오래, 제값에 팔 수 있게 돕습니다. 여기서 생기는 수익이 센터를 계속 운영하는 힘이 됩니다.": "The center washes harvested produce and keeps it cool, so farmers can sell it later and at a fair price. The revenue this creates keeps the center running.", "센터 하나가 이렇게 돌아갑니다.": "How one center works.", "WaFED는 물(Water), 식량(Food), 에너지(Energy)를 따로 지원하지 않고 하나로 잇는 방식입니다. 앞 단계가 다음 단계를 움직입니다.": "WaFED links water, food and energy instead of supporting each one separately. Each step powers the next.", "소수력 · 물길": "Small hydro", "깨끗한 식수": "Clean water", "태양광": "Solar", "세척 · 저온 보관": "Cold storage", "시장으로": "To market", "그림: WaFED 센터가 들어선 마을의 모습을 이해하기 쉽게 그린 것입니다. 실제 설비 구성은 지역 여건에 따라 달라집니다.": "Illustration: a simplified picture of a village with a WaFED Center. The actual equipment depends on local conditions.", "한눈에 보는 개요도": "The model at a glance", "수익은 운영비 · 유지보수로 돌아갑니다": "Revenue returns to operations and upkeep", "지역 재생에너지": "Local renewables", "태양광 · 소수력 등": "Solar · small hydro, etc.", "전력 생산 · 현지 운영": "Power · local operation", "살균 · 정화": "Sterilize · Purify", "마이크로 플라즈마 살균": "Micro plasma sterilization", "수확 후 손실 줄이기": "Cut post-harvest loss", "주민에게 공급": "Supplied to residents", "농산물 판매": "Produce sales", "더 오래, 제값에": "Sold later, at a fair price", "네 단계로 보면": "In four steps", "전기를 만든다": "Generate power", "지역에 맞는 재생에너지로 센터에 필요한 전력을 직접 생산합니다.": "The center produces the electricity it needs from renewables suited to the area.", "물을 맑게 한다": "Clean the water", "그 전기로 살균·정화 설비를 돌려 지역의 물을 마실 수 있는 물로 바꿉니다.": "That power runs sterilization and purification equipment that turns local water into drinking water.", "농산물을 지킨다": "Protect the harvest", "세척과 저온 보관으로 수확 후 손실을 줄이고 상품 가치를 높입니다.": "Washing and cold storage cut post-harvest loss and raise the value of produce.", "수익이 다시 돈다": "Revenue comes back", "물과 농산물에서 나온 수익이 운영비와 유지보수로 돌아가 센터가 멈추지 않습니다.": "Revenue from water and produce returns to operations and upkeep, so the center keeps running.", "선의만이 아니라 기술로 세웁니다.": "Built on technology, not goodwill alone.", "센터의 핵심은 주식회사 캐스트가 개발한 저온 마이크로 플라즈마 살균 기술입니다. 캐스트는 이 기술을 캐스트임팩트에 무상 통상실시권으로 제공합니다.": "At the heart of each center is low-temperature micro plasma sterilization, developed by CAST Co., Ltd. CAST provides this technology to CAST IMPACT under a royalty-free, non-exclusive license.", "재료": "Input", "공기 중 산소": "Oxygen from air", "약품을 들여오지 않습니다": "No chemicals to bring in", "핵심 장치": "Core device", "저온 마이크로 플라즈마": "Low-temperature micro plasma", "작은 셀 안에서 상온·상압으로 발생": "Generated in a small cell at room temperature and pressure", "살균 물질": "Sterilizing agent", "ROS (활성산소종)": "ROS (reactive oxygen species)", "강한 산화력으로 균을 없앱니다": "Strong oxidation removes germs", "쓰는 곳": "Where it is used", "물 · 농산물 · 저장 공간": "Water · Produce · Storage rooms", "식수, 세척수, 저온 저장고": "Drinking water, wash water, cold storage", "마이크로 플라즈마 살균이 현장에 맞는 이유": "Why micro plasma sterilization fits the field", "약품이 필요 없습니다": "No chemicals needed", "염소 같은 소독약 대신 산소를 씁니다. 약품을 계속 사서 나르기 어려운 지역에 맞습니다.": "It uses oxygen instead of disinfectants such as chlorine. That suits places where chemicals are hard to keep buying and transporting.", "작고, 이어 붙일 수 있습니다": "Small and modular", "셀과 전원장치가 모듈 방식이라 직렬·병렬로 늘릴 수 있고 고장 난 부분만 바꿔 끼웁니다.": "Cells and power units are modular. They connect in series or parallel, and only the faulty part needs replacing.", "멀리서도 살핍니다": "Monitored from afar", "IoT 제어로 작동 상태를 원격에서 확인하고 조절합니다.": "IoT control lets operators check and adjust the system remotely.", "센터 전기로 돌립니다": "Runs on the center's own power", "센터에서 만든 재생에너지로 살균·정화·저온 보관 설비를 함께 운전하도록 설계합니다.": "The design runs sterilization, purification and cold storage together on renewable power generated at the center.", "특허": "Patents", "저온 마이크로 플라즈마 발생기기": "Low-Temperature Micro Plasma Generator", "대한민국 특허 제10-2232916호": "Korean Patent No. 10-2232916", "마이크로 플라즈마 기반 모듈형 식품 저장·살균·식수 공급 시스템": "Modular micro plasma system for food storage, sterilization and drinking water supply", "개발도상국용 · 출원": "For developing countries · application filed", "주식회사 캐스트 보유: 국내 특허 17건 · 미국 특허 3건 · KC · CE 인증": "Held by CAST Co., Ltd.: 17 Korean patents · 3 U.S. patents · KC · CE certified", "세척 후 일반세균 감소 (340 → 2 CFU/ml)": "Reduction in general bacteria after washing (340 → 2 CFU/ml)", "캐스트·KOICA CTS 현장 데이터": "CAST / KOICA CTS field data", "고도산화(AOP) 적용 후 염소 사용량 감소": "Reduction in chlorine use after AOP retrofit", "한국 물산업클러스터 검증 (2021~22)": "Verified by Korea Water Cluster (2021–22)", "탄자니아 1호 WaFED 센터": "Tanzania · the first WaFED Center", "오늘도 사람들이 일하고 있는 센터": "A center where people are at work today", "탄자니아 아루샤 키송고 · 현지 법인 NuruSAFE 운영": "Operated by local company NuruSAFE", "NuruSAFE 패크하우스의 선별 작업 (2025.5)": "Sorting at the NuruSAFE Packhouse (May 2025)", "유럽으로 보낸 농산물": "Produce shipped to Europe", "누적 선적, 2025.9 ~ 2026.10": "Cumulative shipments, Sep 2025 – Oct 2026", "농가가 받는 값": "What farmers receive", "수매가 $550/t, 시세 $400/t 대비": "$550/t paid to farmers vs. $400/t market price", "개국": "countries", "영국·독일·프랑스·아일랜드": "UK · Germany · France · Ireland", "2025.9 ~ 12 선적": "Shipments, Sep – Dec 2025", "명": "people", "교육을 받고 시설을 쓰는 주민": "Residents trained and using the facility", "KOICA CTS 사업으로 탄자니아 현장 실증": "Field trials in Tanzania under KOICA CTS", "아루샤 키송고 패크하우스 준공": "Packhouse completed in Kisongo, Arusha", "센터 가동 시작": "Center begins operating", "유럽 선적 시작": "Shipments to Europe begin", "지금까지의 실적은 농산물 세척·저장·선적과 농가 소득입니다. 마을에 전기와 식수를 공급하는 일은 다음 단계 계획입니다. 사진: 캐스트·NuruSAFE 촬영.": "Results so far are in washing, storing and shipping produce, and in farmer income. Supplying electricity and drinking water to the village is the next stage. Photos: CAST / NuruSAFE.", "지속가능성": "Sustainability", "지원이 끝난 뒤에도 켜져 있는 센터를 목표로 합니다.": "We aim for centers that stay on after the funding ends.", "설비를 놓고 떠나면 고장과 함께 멈추기 쉽습니다. 캐스트임팩트는 처음부터 운영비를 스스로 버는 구조로 센터를 설계합니다.": "Equipment that is installed and left behind tends to stop at the first breakdown. CAST IMPACT designs each center to earn its own operating costs from the start.", "탄소중립": "Carbon neutrality", "센터는 재생에너지로 움직입니다. 디젤 발전기에 기대지 않고 전기와 물을 공급하는 방식을 택합니다.": "Centers run on renewable energy. They supply electricity and water without relying on diesel generators.", "ESG 협력": "ESG partnership", "기업의 ESG 활동이 현장에서 눈에 보이는 결과로 이어지도록 센터 단위로 함께할 수 있는 길을 엽니다.": "We open a way for companies to partner at the level of a single center, so ESG work leads to results that can be seen on the ground.", "현지 운영": "Local operation", "센터의 운영과 수익은 그 마을에 남습니다. 한 곳에서 다듬은 방식을 필요한 다른 지역으로 넓혀 갑니다.": "The center's operations and revenue stay in the village. What works in one place is carried to other regions that need it.", "세우는 일은 기부로,": "Donations build the center.", "돌리는 일은 센터가 번 돈으로.": "Its own earnings keep it running.", "캐스트임팩트는 센터를 짓는 데 재원을 쓰고, 운영은 센터가 스스로 감당하게 합니다. 남는 것은 배당하지 않고 다음 센터에 씁니다.": "CAST IMPACT puts its funding into building centers and lets each center cover its own operations. Any surplus is not paid out as dividends. It goes to the next center.", "세우기": "Build", "공여·기부 재원": "Grants and donations", "건물, 재생에너지 설비, 수처리, 저온 저장": "Building, renewable energy equipment, water treatment, cold storage", "돌리기": "Run", "센터가 번 돈": "The center's earnings", "농산물 매매, 세척·선별·포장, 저온 저장, 물류·수출 대행 수익으로 인건비와 유지보수를 충당": "Revenue from produce trading, washing, sorting and packing, cold storage, and logistics and export services covers staff and upkeep", "돌려주기": "Give back", "농가와 마을": "Farmers and the village", "시세보다 높은 수매가, 이익 공유, 전기·물 원가 공급": "Above-market prices for farmers, profit sharing, electricity and water at cost", "이어가기": "Carry on", "다음 센터": "The next center", "남는 것은 새 센터와 교육에 다시 씁니다": "Any surplus goes to new centers and training", "한국과 현지, 법인은 이렇게 나뉩니다": "How the entities divide between Korea and the field", "한국 · 기술": "Korea · Technology", "주식회사 캐스트": "CAST Co., Ltd.", "마이크로 플라즈마 살균 기술과 특허 보유": "Holds the micro plasma sterilization technology and patents", "캐스트임팩트에 무상 통상실시권 제공": "Grants CAST IMPACT a royalty-free, non-exclusive license", "기술 실시권": "Technology license", "한국 · 비영리": "Korea · Nonprofit", "공여·기부 재원 조달": "Raises grants and donations", "센터 자산 보유, 표준 설계": "Owns center assets, sets the standard design", "전기·식수·소득 성과 측정과 공개": "Measures and publishes results on power, water and income", "출자 · 자산 임대": "Equity · asset lease", "현지 · 운영": "Local · Operations", "현지 운영 법인과 농가 협동조합": "Local operating company and farmer cooperative", "캐스트임팩트가 출자하는 운영 법인이 센터를 운영": "An operating company funded by CAST IMPACT runs the center", "임대료를 내고, 이익은 다음 센터에 재투자": "It pays rent, and profit is reinvested in the next center", "농가 협동조합이 농산물을 공급하고 이익을 나눔": "The farmer cooperative supplies produce and shares in the profit", "개인 주주에게 돌아가는 이익 없음": "No profit goes to individual shareholders", "센터 자산은 비영리 법인이 보유": "Center assets are owned by the nonprofit", "1호 센터는 현지 법인 NuruSAFE가 지금처럼 운영": "The first center continues to be run by local company NuruSAFE", "이 구조는 2호 센터부터 적용을 검토하는 안이며, 한국과 탄자니아의 법률·세무 검토를 거쳐 확정합니다.": "This structure is under review for the second center onward and will be finalized after legal and tax review in Korea and Tanzania.", "센터 하나를 함께 세울 분을 찾습니다.": "We are looking for partners to build a center with us.", "기업 · 재단": "Companies · Foundations", "ESG 파트너십": "ESG partnership", "센터 건립과 운영을 함께하는 협력을 제안드립니다. 규모와 방식은 논의해 맞춥니다.": "We propose working together to build and run a center. Scale and form are agreed through discussion.", "공공 · 국제기구": "Public sector · International organizations", "개발협력 사업": "Development cooperation", "물, 식량, 에너지 분야 개발협력 사업의 수행 파트너로 참여합니다.": "We take part as an implementing partner in water, food and energy development projects.", "개인 · 단체": "Individuals · Groups", "후원": "Donations", "후원 방법은 법인 설립 절차가 끝나는 대로 이곳에 안내하겠습니다. 먼저 문의를 주셔도 좋습니다.": "Donation details will be posted here once the incorporation process is complete. You are welcome to contact us first.", "문의는 이메일로 받습니다.": "Contact us by email.", "협력 제안, 후원 문의, 취재 요청 모두 환영합니다.": "Partnership proposals, donation inquiries and press requests are all welcome.", "아프리카와 개발도상국에서 WaFED 사업을 펼치기 위해 만드는 비영리 법인입니다.": "A nonprofit being established to carry out WaFED projects in Africa and developing countries.", "법인명": "Legal name", "사단법인 캐스트임팩트 (CAST IMPACT)": "CAST IMPACT (incorporated association)", "이사장": "Chairman", "김민환": "Minhwan Kim", "주무관청": "Supervising ministry", "외교부 (설립 절차 진행 중)": "Ministry of Foreign Affairs of Korea (incorporation in progress)", "주요 사업": "Main activities", "WaFED 센터 건립·운영, 식수·에너지·식량 분야 개발협력": "Building and operating WaFED Centers; development cooperation in water, energy and food", "이메일": "Email", "웹사이트": "Website", "© 2026 사단법인 캐스트임팩트 CAST IMPACT": "© 2026 CAST IMPACT"}, AT={"초록색 NuruSAFE 작업복을 입고 작업대에서 농산물을 선별하는 직원들": "Staff in green NuruSAFE uniforms sorting produce at a work table", "NuruSAFE 작업복을 입은 직원들이 채소를 고르는 모습": "Staff in NuruSAFE uniforms sorting vegetables", "캐스트임팩트 홈": "CAST IMPACT home", "주요 메뉴": "Main menu", "전기, 식수, 수익이 하나의 센터에서 순환하는 그림": "Power, water and income circulating within one center", "4명 중 1명": "1 in 4 people", "세계 미전화 인구 중 86%": "86% of people without electricity worldwide", "생산량 중 13.3% 손실": "13.3% of production lost", "재생에너지로 움직이는 WaFED 센터가 마을에 물을 공급하고 농산물을 보관해 시장으로 보내는 그림": "A WaFED Center running on renewable energy, supplying water to a village and storing produce for market", "개요도: 지역 재생에너지와 지역의 물이 센터로 들어오고, 센터는 살균·정화로 식수를, 세척·저온 보관으로 농산물 판매를 만들며, 수익은 운영비와 유지보수로 돌아간다": "Overview: local renewables and local water feed the center; the center produces drinking water through sterilization and purification and produce sales through washing and cold storage; revenue returns to operations and upkeep", "산소가 마이크로 플라즈마를 거쳐 활성산소종(ROS)이 되어 물과 농산물을 살균하는 과정": "Oxygen becomes reactive oxygen species (ROS) through micro plasma and sterilizes water and produce"};
+  var nodes=[], els=[], ats=[];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode; if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest('[data-en]')) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var n; while(n=w.nextNode()){var k=n.nodeValue.replace(/\s+/g,' ').trim(); if(k&&EN[k]!==undefined) nodes.push({n:n,ko:n.nodeValue,en:n.nodeValue.replace(/^(\s*)[\s\S]*?(\s*)$/,function(m,a,b){return a+EN[k]+b;})});}
+  document.querySelectorAll('[data-en]').forEach(function(e){els.push({e:e,ko:e.innerHTML,en:e.getAttribute('data-en')});});
+  document.querySelectorAll('[aria-label],[alt]').forEach(function(e){['aria-label','alt'].forEach(function(a){var v=e.getAttribute(a); if(v&&AT[v]) ats.push({e:e,a:a,ko:v,en:AT[v]});});});
+  var btn=document.getElementById('lang'), koTitle=document.title;
+  function set(l){
+    var en=l==='en';
+    nodes.forEach(function(x){x.n.nodeValue=en?x.en:x.ko;});
+    els.forEach(function(x){x.e.innerHTML=en?x.en:x.ko;});
+    ats.forEach(function(x){x.e.setAttribute(x.a,en?x.en:x.ko);});
+    document.documentElement.lang=en?'en':'ko';
+    document.title=en?'CAST IMPACT':koTitle;
+    btn.textContent=en?'한국어':'EN';
+    btn.setAttribute('aria-label',en?'한국어로 보기':'Switch to English');
+    try{localStorage.setItem('ci-lang',l);}catch(e){}
+  }
+  btn.addEventListener('click',function(){set(document.documentElement.lang==='en'?'ko':'en');});
+  var saved=null; try{saved=localStorage.getItem('ci-lang');}catch(e){}
+  if(saved==='en'||(!saved&&location.hash==='#en')) set('en');
+})();
+</script>
 </body>
 </html>
