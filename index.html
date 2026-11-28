@@ -734,7 +734,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     a.innerHTML='<img src="https://i.ytimg.com/vi/'+ID+'/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+ID+'/hqdefault.jpg\'"><span>&#9654; YouTube에서 재생</span>';
     wrap.replaceChild(a,box); return;
   }
-  var auto=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&('IntersectionObserver' in window);
+  var auto=('IntersectionObserver' in window);
   var player=null, ready=false, seen=false;
   function sync(){
     if(!ready||!auto) return;
